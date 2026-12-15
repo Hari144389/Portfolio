@@ -1,0 +1,275 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Murahari Kadavakollu</title>
+<meta name="claude:search" content="Personal portfolio website of a B.Tech computer science student and Python developer. Sections cover about, experience, a genomic disease prediction project using LLM and RAG, skills, education, certifications and contact details. Clean lavender and amber layout with code-notebook styling, works in light and dark themes. Also called a developer resume site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: left-aligned single column with a wide hero; a notebook "cell" motif frames the hero and the project. */
+:root{
+  --bg:#EEEAF8; --surface:#FAF8FE; --fg:#231A3D; --muted:#5D5478; --line:#D3CAE6;
+  --accent:#9A5200; --accent-fg:#FFFFFF; --accent-soft:#FBE3B8; --ok:#1D7A6E;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16102A; --surface:#201840; --fg:#ECE7FA; --muted:#A89FC7; --line:#352A5E;
+    --accent:#FFB74D; --accent-fg:#2A1600; --accent-soft:#4A3410; --ok:#6EE0C0;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#16102A; --surface:#201840; --fg:#ECE7FA; --muted:#A89FC7; --line:#352A5E;
+  --accent:#FFB74D; --accent-fg:#2A1600; --accent-soft:#4A3410; --ok:#6EE0C0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
+.mark{font-family:var(--mono);font-size:13px;color:var(--muted)}
+nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+nav a{color:var(--fg);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover{border-color:var(--accent)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:48px 64px}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.lede{font-size:1.125rem;color:var(--muted);max-width:52ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid var(--line);color:var(--fg);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn:hover{border-color:var(--accent)}
+
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
+.cell-bar{display:flex;justify-content:space-between;gap:12px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cell pre{margin:0;padding:16px 16px 18px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--fg)}
+.k{color:var(--accent)} .s{color:var(--ok)} .c{color:var(--muted)}
+
+section{padding-block:56px;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.2rem);letter-spacing:-.02em;margin:0 0 28px;line-height:1.1;text-wrap:balance}
+.split{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:32px}
+.split>h2{margin:0}
+.about p{margin:0 0 16px;max-width:64ch}
+.about p:last-child{margin:0}
+
+.roles{display:grid;gap:0}
+.role{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:24px;padding-block:22px;border-top:1px solid var(--line)}
+.role:first-child{border-top:0;padding-top:0}
+.when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.role h3{font-family:var(--display);font-size:1.25rem;margin:0 0 2px;letter-spacing:-.01em}
+.org{color:var(--muted);margin:0 0 10px;font-size:15px}
+.role ul{margin:0;padding-left:18px;max-width:64ch}
+.role li{margin-bottom:6px}
+
+.project .body{padding:22px 22px 26px}
+.project h3{font-family:var(--display);font-size:1.5rem;margin:0 0 8px;letter-spacing:-.01em}
+.project p{margin:0 0 18px;max-width:64ch;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.flow li{font-family:var(--mono);font-size:12.5px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.flow li.arrow{border:0;background:none;padding:0;color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--fg)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--ok)}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 32px}
+.skills h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:500}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:14px}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.certs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 40px}
+.certs li{padding:14px 0;border-bottom:1px solid var(--line)}
+.certs strong{display:block;font-weight:600}
+.certs span{color:var(--muted);font-size:14px}
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.contact-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);min-width:0}
+.contact-item .lab{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.contact-item .val{overflow-wrap:anywhere;font-size:15px}
+.copy{flex:none;font:inherit;font-size:13px;padding:6px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+footer{padding-block:32px 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-block:28px 48px}
+  .split,.role{grid-template-columns:minmax(0,1fr);gap:10px}
+  .split>h2{margin-bottom:12px}
+  section{padding-block:44px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.copy,nav a{transition:border-color .15s,background .15s}
+}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="mark">murahari / portfolio</span>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#project">Project</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Python developer · B.Tech CSE · Vijayawada</p>
+      <h1>Murahari Kadavakollu</h1>
+      <p class="lede">I build with Python and data, and I like turning technical ideas into things that work. Right now I'm building an AI system that reads clinical notes to help predict rare diseases.</p>
+      <div class="cta">
+        <a class="btn primary" href="#project">See my project</a>
+        <a class="btn" href="https://github.com/Hari144389">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/kadavakollu-murahari-a279202b9">LinkedIn</a>
+      </div>
+    </div>
+    <div class="cell" aria-label="Profile summary written as Python code">
+      <div class="cell-bar"><span>In [1]:</span><span>profile.py</span></div>
+<pre><span class="k">murahari</span> = {
+  <span class="s">"role"</span>:     <span class="s">"Python developer"</span>,
+  <span class="s">"degree"</span>:   <span class="s">"B.Tech CSE, 2023-2027"</span>,
+  <span class="s">"cgpa"</span>:     <span class="s">8.0</span>,
+  <span class="s">"based_in"</span>: <span class="s">"Vijayawada, AP"</span>,
+  <span class="s">"building"</span>: <span class="s">"Genomic disease prediction"</span>,
+  <span class="s">"stack"</span>:    [<span class="s">"Python"</span>, <span class="s">"SQL"</span>, <span class="s">"JavaScript"</span>, <span class="s">"Git"</span>],
+  <span class="s">"looking"</span>:  <span class="s">"internships, entry-level roles"</span>,
+}</pre>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="split about">
+      <h2>About</h2>
+      <div>
+        <p>I'm a B.Tech Computer Science student at NRI Institute of Technology with a strong interest in technology and continuous learning. I enjoy analytical problem solving, and I communicate clearly in writing, including chat and email support settings.</p>
+        <p>I've worked on Python data processing and automation, taught Git and GitHub to more than 30 students, and I'm now exploring how large language models and retrieval can help in healthcare. I'm looking for a role where I can build skills, gain industry experience and contribute to a team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="split">
+      <h2>Experience</h2>
+      <div class="roles">
+        <article class="role">
+          <div class="when">Aug 2025 – Oct 2025</div>
+          <div>
+            <h3>GitHub Collaboration Workshop Facilitator</h3>
+            <p class="org">Codegnan, Vijayawada</p>
+            <ul>
+              <li>Led hands-on Git and GitHub workshops for 30+ students, covering branching, merging, pull requests and conflict resolution.</li>
+              <li>Improved team collaboration by demonstrating industry-standard version control workflows.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="role">
+          <div class="when">Mar 2025 – Apr 2025</div>
+          <div>
+            <h3>Python Programming Intern</h3>
+            <p class="org">Microlan IT Services</p>
+            <ul>
+              <li>Wrote Python scripts for data processing and automation tasks.</li>
+              <li>Applied OOP, file handling and libraries such as Pandas and NumPy.</li>
+              <li>Used Git for version control and took part in code reviews.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="project">
+    <h2>Project</h2>
+    <article class="cell project">
+      <div class="cell-bar"><span>In [2]:</span><span>genomic-llm-rag</span></div>
+      <div class="body">
+        <span class="status">In progress · 2026</span>
+        <h3 style="margin-top:12px">Genomic disease prediction with LLM + RAG</h3>
+        <p>An AI system that uses a large language model with retrieval-augmented generation to predict rare diseases from clinical notes. Retrieval grounds the model in phenotype and disease databases instead of relying on its memory alone.</p>
+        <ol class="flow" aria-label="System flow">
+          <li>Clinical notes</li><li class="arrow" aria-hidden="true">→</li>
+          <li>Faiss retrieval over HPO / OMIM</li><li class="arrow" aria-hidden="true">→</li>
+          <li>Llama 3.3</li><li class="arrow" aria-hidden="true">→</li>
+          <li>Rare disease prediction</li>
+        </ol>
+        <ul class="tags"><li>Python</li><li>Llama 3.3</li><li>Faiss</li><li>HPO</li><li>OMIM</li></ul>
+        <a class="btn" href="https://github.com/Hari144389/genomic-llm-rag">View code on GitHub</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Programming</h3><ul><li>Python</li><li>JavaScript</li><li>SQL</li><li>HTML / CSS</li></ul></div>
+      <div><h3>Tools</h3><ul><li>Git</li><li>GitHub</li><li>VS Code</li><li>Jupyter Notebook</li></ul></div>
+      <div><h3>Data and productivity</h3><ul><li>MS Excel</li><li>Google Sheets</li><li>Data processing</li><li>APIs</li></ul></div>
+      <div><h3>Core strengths</h3><ul><li>Python OOP</li><li>Debugging</li><li>Problem solving</li><li>Quantitative aptitude</li><li>Team collaboration</li><li>Clear communication</li></ul></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="split">
+      <h2>Education</h2>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Program</th><th>Institution</th><th>Years</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>B.Tech, Computer Science and Engineering</td><td>NRI Institute of Technology (Deemed to be University), Agiripalli</td><td class="num">2023 – 2027</td><td class="num">CGPA 8.0 / 10</td></tr>
+            <tr><td>Class XII, BIEAP</td><td>Andhra Pradesh</td><td class="num">2023</td><td class="num">71%</td></tr>
+            <tr><td>Class X, BSEAP</td><td>Andhra Pradesh</td><td class="num">2021</td><td class="num">83%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <ul class="certs">
+      <li><strong>Introduction to Internet of Things</strong><span>NPTEL, Elite certification · Jul–Oct 2026 · score 62%</span></li>
+      <li><strong>Fundamentals of Artificial Intelligence</strong><span>IBM · Oct 2025</span></li>
+      <li><strong>Design Thinking, Introduction to Business Intelligence, Introduction to ER-Modeling</strong><span>Infosys Springboard · 2025</span></li>
+      <li><strong>Google Ads Apps Certification</strong><span>Jun 2025</span></li>
+      <li><strong>Data Analytics Job Simulation</strong><span>Deloitte Australia</span></li>
+      <li><strong>AI Treasure Hunt</strong><span>Jun 2025</span></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item"><div><span class="lab">Email</span><span class="val" id="v-email">kadavakollumurahari@gmail.com</span></div><button class="copy" type="button" data-target="v-email">Copy</button></div>
+      <div class="contact-item"><div><span class="lab">Phone</span><span class="val" id="v-phone">+91-9063920125</span></div><button class="copy" type="button" data-target="v-phone">Copy</button></div>
+      <div class="contact-item"><div><span class="lab">LinkedIn</span><a class="val" href="https://linkedin.com/in/kadavakollu-murahari-a279202b9">kadavakollu-murahari</a></div></div>
+      <div class="contact-item"><div><span class="lab">GitHub</span><a class="val" href="https://github.com/Hari144389">Hari144389</a></div></div>
+    </div>
+  </section>
+
+  <footer>Murahari Kadavakollu · Vijayawada, Andhra Pradesh, India</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var el=document.getElementById(btn.dataset.target);
+    var text=el.textContent.trim();
+    function done(ok){btn.textContent=ok?'Copied':'Select text';setTimeout(function(){btn.textContent='Copy'},1600)}
+    function fallback(){
+      try{var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);done(false)}catch(e){done(false)}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true)},fallback);
+    }else{fallback()}
+  });
+});
+</script>
+
+</body></html>
